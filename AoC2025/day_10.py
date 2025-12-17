@@ -9,7 +9,7 @@ def main(input_path):
     machines = []
     for line in machines_data:
         machines.append(Machine(line))
-    part1 = 0
+    part1 = sum(machine.split_part_1() for machine in machines)
     part2 = 0
     return part1, part2
 
