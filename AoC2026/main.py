@@ -1,13 +1,35 @@
 '''Main entry point for the AoC 2026 puzzle solver.'''
 import argparse
 from collections.abc import Sequence
+import importlib
 from pathlib import Path
+from solver import DaySolution
 
-from solver import Solver
 
+def run_solver(day: str, part: int, example: bool) -> None:
+    '''Run the solver for the specified day and part.'''
+    print(f"Running solver for day {day}, part {part}, example={example}")
+    module_name = f"day{day:02d}.main"
 
-def get_solver(day: str, part: int) -> Solver:
+    try:
+        module = importlib.import_module(module_name)
+    except ModuleNotFoundError:
+        print(f"Module for day {day} not found.")
+        return None
+
+    solution_cls = getattr(module, "Solution", None)
+    if solution_cls is None or not issubclass(solution_cls, DaySolution):
+        raise TypeError(
+            f"{module_name}.Solution must be a subclass of DaySolution."
+            )
     
+    solution: DaySolution = solution_cls(use_example=example)
+
+    if part in (None, 1):
+        print(f"Day {day:02d} - Part 1:", solution.part1())
+
+    if part in (None, 2):
+        print(f"Day {day:02d} - Part 2:", solution.part2())
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -16,11 +38,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     days = []
     for polozka in cesta.iterdir():
         if polozka.is_dir() and polozka.name.startswith("day"):
-            days.append(polozka.name[3:])
-    parser = argparse.ArgumentParser(description="AoC 2026 puzzle solver.")    
+            days.append(int(polozka.name[3:]))
+    parser = argparse.ArgumentParser(description="AoC 2026 puzzle solver.")
     parser.add_argument(
         "--day",
-        type=str,
+        type=int,
         choices=days,
         help="The day of the puzzle to solve (e.g., 01)."
     )
@@ -30,9 +52,15 @@ def main(argv: Sequence[str] | None = None) -> int:
         choices=[1, 2],
         help="The part of the puzzle to solve (1 or 2)."
     )
+    parser.add_argument(
+        "-e",
+        "--example",
+        action="store_true",
+        help="Use example input instead of the real input."
+    )
     args = parser.parse_args(argv)
 
-    
+    run_solver(args.day, args.part, args.example)
     return 0
 
 

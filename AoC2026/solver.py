@@ -13,13 +13,13 @@ class DaySolution(ABC):
         filename = "example.txt" if example else "input.txt"
         self.input_path = child_file.parent / filename
 
-    def read_input(self) -> str[]:
+    def read_input(self) -> list[str]:
         '''Read the input data from the file.'''
-        input = []
+        lines = []
         with open(self.input_path, "r", encoding="utf-8") as f:
-            input = f.read().splitlines()
+            lines = f.read().splitlines()
             f.close()
-        return input
+        return lines
 
     @abstractmethod
     def part1(self) -> str:
