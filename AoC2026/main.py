@@ -6,24 +6,28 @@ from pathlib import Path
 from solver import DaySolution
 
 
-def run_solver(day: str, part: int, example: bool) -> None:
+def run_solver(day: int, part: int | None, example: bool) -> None:
     '''Run the solver for the specified day and part.'''
     print(f"Running solver for day {day}, part {part}, example={example}")
     module_name = f"day{day:02d}.main"
 
+    print(f"Importing module: {module_name}")
+
     try:
         module = importlib.import_module(module_name)
-    except ModuleNotFoundError:
+    except ModuleNotFoundError as error:
+        if error.name not in (module_name, module_name.split(".")[0]):
+            raise
         print(f"Module for day {day} not found.")
-        return None
+        return
 
     solution_cls = getattr(module, "Solution", None)
     if solution_cls is None or not issubclass(solution_cls, DaySolution):
         raise TypeError(
             f"{module_name}.Solution must be a subclass of DaySolution."
             )
-    
-    solution: DaySolution = solution_cls(use_example=example)
+
+    solution: DaySolution = solution_cls(example=example)
 
     if part in (None, 1):
         print(f"Day {day:02d} - Part 1:", solution.part1())

@@ -21,6 +21,10 @@ class DaySolution(ABC):
             f.close()
         return lines
 
+    def read_input_as_int_list(self) -> list[int]:
+        '''Read the input data from the file as a list of integers.'''
+        return [int(line) for line in self.read_input()]
+
     @abstractmethod
     def part1(self) -> str:
         '''Solve part one of the day's challenge.'''
