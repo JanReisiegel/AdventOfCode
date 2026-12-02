@@ -17,13 +17,17 @@ class DaySolution(ABC):
         '''Read the input data from the file.'''
         lines = []
         with open(self.input_path, "r", encoding="utf-8") as f:
-            lines = f.read().splitlines()
+            lines = f.read()
             f.close()
         return lines
 
+    def read_input_as_str_list(self) -> list[str]:
+        '''Read the input data from the file as a list of strings.'''
+        return self.read_input().splitlines()
+
     def read_input_as_int_list(self) -> list[int]:
         '''Read the input data from the file as a list of integers.'''
-        return [int(line) for line in self.read_input()]
+        return [int(line) for line in self.read_input_as_str_list()]
 
     @abstractmethod
     def part1(self) -> str:
