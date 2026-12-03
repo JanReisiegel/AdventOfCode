@@ -29,6 +29,10 @@ class DaySolution(ABC):
         '''Read the input data from the file as a list of integers.'''
         return [int(line) for line in self.read_input_as_str_list()]
 
+    def read_input_to_mesh(self) -> list[list[str]]:
+        '''Read the input data from the file as a mesh.'''
+        return [list(line) for line in self.read_input_as_str_list()]
+
     @abstractmethod
     def part1(self) -> str:
         '''Solve part one of the day's challenge.'''
