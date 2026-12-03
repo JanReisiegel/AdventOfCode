@@ -1,5 +1,7 @@
 '''Solution for Day 2 of the Advent of Code 2026 '''
 
+from collections import deque
+
 from solver import DaySolution
 
 
@@ -66,19 +68,14 @@ class Solution(DaySolution):
     def get_char_sequence(self) -> list[str]:
         '''Get the next character in the sort key.'''
         result = []
-        sort_key = {
-            'r': ['o', 'y', 'g', 'b', 'v'],
-            'o': ['y', 'g', 'b', 'v', 'r'],
-            'y': ['g', 'b', 'v', 'r', 'o'],
-            'g': ['b', 'v', 'r', 'o', 'y'],
-            'b': ['v', 'r', 'o', 'y', 'g'],
-            'v': ['r', 'o', 'y', 'g', 'b'],
-        }
-        sort_keys = list(sort_key.keys())
-        print(f"sort_keys: {sort_keys}")
-        char = sort_keys[0]
-        
-        
-
-        print(f"result: {result}")
+        sort_keys = deque(
+            char for char in [i for i in "roygbv"] if char in self.data_dict
+        )
+        take_from_left = True
+        while sort_keys:
+            if take_from_left:
+                result.append(sort_keys.popleft())
+                take_from_left = not take_from_left
+            else:
+                result.append(sort_keys.pop())
         return result
