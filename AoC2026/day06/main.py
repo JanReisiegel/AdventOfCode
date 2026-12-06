@@ -41,17 +41,14 @@ class Solution(DaySolution):
                     if l_id in grid:
                         grid[l_id].remove(k)
                 del grid[k]
-
-        print(grid)
-        return str(0)
+        return grid.popitem()[0]
 
     def part2(self) -> str:
         '''Solve part two of the day's challenge.'''
         matrix = self.dict_to_matrix(self.data)
         number = str(7 if self.example else 2026) 
         coords = self.get_real_coords(matrix, number)
-        print(coords)
-        return str(0)
+        return coords
 
     def dict_to_matrix(self, data: dict[str, set[str]]) -> list[list[str]]:
         '''Convert a dictionary of lists of integers to a matrix.'''
