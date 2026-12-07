@@ -38,7 +38,7 @@ class Solution(DaySolution):
 
     def part2(self) -> str:
         '''Solve part 2 of day 7.'''
-        coords = self.get_location_coords("X")
+        coords = self.get_location_coords_2("X")
         return coords
 
     def parse_data(self) -> list[Location]:
@@ -75,16 +75,11 @@ class Solution(DaySolution):
     def get_location_coords(self, name: str) -> tuple[int, int]:
         '''Get the coordinates of a location by name.'''
         location = next((loc for loc in self.data if loc.name == name), None)
-        print(location, name)
         if location is None:
-            locations = set()
-            for loc in self.data:
-                if loc.from_location:
-                    for source in loc.from_location:
-                        if source not in locations:
-                            locations.add(source)
-            
-            print(f"{locations}")
+            coords = self.get_location_coords_2(name)
+            if coords is not None:
+                return coords
+            raise ValueError(f"Location {name} not found.")
         if location.known:
             return location.coordinates
         elif len(location.from_location) == 1:
@@ -104,7 +99,8 @@ class Solution(DaySolution):
             self.data[self.data.index(location)].coordinates = (x, y)
             return (x, y)
         else:
-            print(location)
             raise ValueError(
                 f"Coordinates for location {name} can not be determined."
             )
+
+        
